@@ -1,0 +1,19 @@
+{
+  "name": "nytt-quiz-backend",
+  "version": "1.0.0",
+  "description": "New Year's Eve Quiz Backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["quiz", "new-year", "express"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1",
+    "better-sqlite3": "^12.5.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.5"
+  }
+}

@@ -1,0 +1,111 @@
+---
+# Main Ingress - Public access for contestants
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quiz-ingress-main
+  namespace: NAMESPACE_PLACEHOLDER
+  labels:
+    app: quiz
+  annotations:
+    openappsec.io/policy: appsec-dly-default-policy
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+spec:
+  ingressClassName: appsec-nginx
+  tls:
+  - hosts:
+    - DOMAIN_PLACEHOLDER
+    secretName: quiz-tls
+  rules:
+  - host: DOMAIN_PLACEHOLDER
+    http:
+      paths:
+      # Public contestant interface
+      - path: /
+        pathType: Exact
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      - path: /index.html
+        pathType: Exact
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      - path: /contestant.html
+        pathType: Exact
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      - path: /css
+        pathType: Prefix
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      - path: /js
+        pathType: Prefix
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      - path: /api/contestant
+        pathType: Prefix
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+---
+# Gamemaster Ingress - Basic auth protected
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: quiz-ingress-gamemaster
+  namespace: NAMESPACE_PLACEHOLDER
+  labels:
+    app: quiz
+  annotations:
+    openappsec.io/policy: appsec-dly-default-policy
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+    nginx.ingress.kubernetes.io/force-ssl-redirect: "true"
+    nginx.ingress.kubernetes.io/proxy-body-size: "1m"
+    # Basic Authentication
+    nginx.ingress.kubernetes.io/auth-type: basic
+    nginx.ingress.kubernetes.io/auth-secret: quiz-gamemaster-auth
+    nginx.ingress.kubernetes.io/auth-realm: "Authentication Required - Gamemaster"
+spec:
+  ingressClassName: appsec-nginx
+  tls:
+  - hosts:
+    - DOMAIN_PLACEHOLDER
+    secretName: quiz-tls
+  rules:
+  - host: DOMAIN_PLACEHOLDER
+    http:
+      paths:
+      # Gamemaster dashboard - Basic auth protected
+      - path: /gamemaster.html
+        pathType: Exact
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80
+      # Gamemaster API - Basic auth protected
+      - path: /api/gamemaster
+        pathType: Prefix
+        backend:
+          service:
+            name: quiz-service
+            port:
+              number: 80

@@ -1,0 +1,182 @@
+[
+  {
+    "number": 1,
+    "category": "SAMFUNN & POLITIKK",
+    "emoji": "🏛",
+    "question": "Hvilket politisk parti ble størst i Stortingsvalget 2025?",
+    "correctAnswer": "Arbeiderpartiet",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Arbeiderpartiet", "AP", "arbeiderpartiet", "ap"]
+  },
+  {
+    "number": 2,
+    "category": "SAMFUNN & POLITIKK",
+    "emoji": "🏛",
+    "question": "Fra 1. januar 2025 ble egenkapitalkravet for boliglån endret. Hva ble det nye kravet i prosent?",
+    "correctAnswer": "10 % (Ned fra 15 %)",
+    "maxPoints": 1,
+    "acceptableAnswers": ["10%", "10 %", "10", "ti prosent", "ti"]
+  },
+  {
+    "number": 3,
+    "category": "SAMFUNN & POLITIKK",
+    "emoji": "🏛",
+    "question": "Hvilket medlem av kongefamilien fikk operert inn pacemaker i starten av året?",
+    "correctAnswer": "Dronning Sonja",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Dronning Sonja", "Sonja", "dronning sonja", "sonja"]
+  },
+  {
+    "number": 4,
+    "category": "MAT, LIVSSTIL & TRENDER",
+    "emoji": "🍕",
+    "question": "Hva kalles de sofistikerte alkoholfrie drikkene som ble årets store festtrend (ofte med urter og bitterhet)?",
+    "correctAnswer": "Grown-up soda (Eller funksjonell drikke/alkoholfri cocktail)",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Grown-up soda", "grown up soda", "grown-up soda", "funksjonell drikke", "alkoholfri cocktail"]
+  },
+  {
+    "number": 5,
+    "category": "MAT, LIVSSTIL & TRENDER",
+    "emoji": "🍕",
+    "question": "Hvilken \"gadget\" har i 2025 offisielt passert kaffetrakteren som det viktigste apparatet på norske kjøkken?",
+    "correctAnswer": "Airfryer",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Airfryer", "air fryer", "airfrier", "air-fryer"]
+  },
+  {
+    "number": 6,
+    "category": "MAT, LIVSSTIL & TRENDER",
+    "emoji": "🍕",
+    "question": "En tradisjonell middagsrett ga navn til en prisindeks i 2025. Hva heter retten, og hva måler indeksen?",
+    "correctAnswer": "Kjøttkakeindeks – måler prisstigning på matvarer",
+    "maxPoints": 2,
+    "acceptableAnswers": ["kjøttkakeindeks", "kjøttkake indeks", "prisstigning matvarer", "kjøttkake", "måler prisstigning"]
+  },
+  {
+    "number": 7,
+    "category": "TEKNOLOGI & DIGITAL HVERDAG",
+    "emoji": "🔐",
+    "question": "Hva er Språkrådets nye ord for de mektige eierne av globale teknologiselskaper?",
+    "correctAnswer": "Tekoligark",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Tekoligark", "tekoligark"]
+  },
+  {
+    "number": 8,
+    "category": "TEKNOLOGI & DIGITAL HVERDAG",
+    "emoji": "🔐",
+    "question": "Hva kalles teknologien som svindlere bruker for å forfalske kjente personers stemmer i telefonen?",
+    "correctAnswer": "AI-voice cloning (Eller stemmetyveri/lyd-deepfake)",
+    "maxPoints": 1,
+    "acceptableAnswers": ["AI-voice cloning", "stemmetyveri", "lyd-deepfake", "voice cloning", "ai voice cloning", "deepfake"]
+  },
+  {
+    "number": 9,
+    "category": "TEKNOLOGI & DIGITAL HVERDAG",
+    "emoji": "🔐",
+    "question": "Hva heter det globale konseptet der folk møtes for å lese fysiske bøker sammen i stillhet? (Bonuspoeng for engelsk navn).",
+    "correctAnswer": "Silent Book Club (Stille lesesirkel)",
+    "maxPoints": 2,
+    "acceptableAnswers": ["Silent Book Club", "stille lesesirkel", "silent book club"]
+  },
+  {
+    "number": 10,
+    "category": "BOLIG, RENTE & ARBEIDSLIV",
+    "emoji": "🏠",
+    "question": "I hvilken måned i 2025 kom Norges Bank med det første faktiske rentekuttet?",
+    "correctAnswer": "Mars / Juni",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Mars", "mars", "Juni", "juni"]
+  },
+  {
+    "number": 11,
+    "category": "BOLIG, RENTE & ARBEIDSLIV",
+    "emoji": "🏠",
+    "question": "Hva kalles den nye rettigheten til å være utilgjengelig for arbeidsgiver etter arbeidstid?",
+    "correctAnswer": "The right to disconnect (Retten til å logge av)",
+    "maxPoints": 1,
+    "acceptableAnswers": ["The right to disconnect", "retten til å logge av", "right to disconnect", "logge av"]
+  },
+  {
+    "number": 12,
+    "category": "BOLIG, RENTE & ARBEIDSLIV",
+    "emoji": "🏠",
+    "question": "Hvilket stort samferdselsprosjekt eller togstasjon har preget nyhetsbildet for pendlere i år?",
+    "correctAnswer": "Follobanen / Moss stasjon",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Follobanen", "follobanen", "Moss stasjon", "moss stasjon", "moss"]
+  },
+  {
+    "number": 13,
+    "category": "REISE & FRITID",
+    "emoji": "🌍",
+    "question": "Hva betyr trenden \"Coolcation\", og hvorfor oppstod den i 2025?",
+    "correctAnswer": "Reise til kalde strøk for å unngå ekstremvarme i sør",
+    "maxPoints": 2,
+    "acceptableAnswers": ["reise til kalde strøk", "unngå ekstremvarme", "coolcation", "kalde strøk", "ekstremvarme"]
+  },
+  {
+    "number": 14,
+    "category": "REISE & FRITID",
+    "emoji": "🌍",
+    "question": "Hva heter luksus-varianten av camping som ble allemannseie i 2025?",
+    "correctAnswer": "Glamping",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Glamping", "glamping"]
+  },
+  {
+    "number": 15,
+    "category": "REISE & FRITID",
+    "emoji": "🌍",
+    "question": "Hvilket klesmerke har vært det fremste symbolet på \"Quiet Luxury\"-stilen i år?",
+    "correctAnswer": "Holzweiler / Loro Piana",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Holzweiler", "holzweiler", "Loro Piana", "loro piana"]
+  },
+  {
+    "number": 16,
+    "category": "VERDEN & MILJØ",
+    "emoji": "🌍",
+    "question": "Hvem ble offisielt innsatt som USAs president i januar 2025?",
+    "correctAnswer": "Donald Trump",
+    "maxPoints": 1,
+    "acceptableAnswers": ["Donald Trump", "donald trump", "Trump", "trump"]
+  },
+  {
+    "number": 17,
+    "category": "VERDEN & MILJØ",
+    "emoji": "🌍",
+    "question": "Hvilket naturlig værfenomen i havet tok over for El Niño og styrte klimaet i år?",
+    "correctAnswer": "La Niña",
+    "maxPoints": 1,
+    "acceptableAnswers": ["La Niña", "la niña", "La Nina", "la nina"]
+  },
+  {
+    "number": 18,
+    "category": "FORELDRELIV & HVERDAG",
+    "emoji": "👶",
+    "question": "Hva er gjennomsnittsalderen for førstegangsfødende kvinner i Oslo nå (avrundet til nærmeste år)?",
+    "correctAnswer": "32 år",
+    "maxPoints": 1,
+    "acceptableAnswers": ["32", "32 år", "tretti-to", "tretti to"]
+  },
+  {
+    "number": 19,
+    "category": "FORELDRELIV & HVERDAG",
+    "emoji": "👶",
+    "question": "Hvilken aldersgrense ble i 2025 foreslått som ny nasjonal standard for sosiale medier?",
+    "correctAnswer": "15 år",
+    "maxPoints": 1,
+    "acceptableAnswers": ["15", "15 år", "femten"]
+  },
+  {
+    "number": 20,
+    "category": "FORELDRELIV & HVERDAG",
+    "emoji": "👶",
+    "question": "Hvilket nytt verb bruker vi om trenden med å lage all mat ute over bål, og hva heter apparatet de fleste bruker?",
+    "correctAnswer": "Å båle (Båling) – med en Bålpanne",
+    "maxPoints": 2,
+    "acceptableAnswers": ["å båle", "båling", "bålpanne", "båle", "bålpann", "båle med bålpanne"]
+  }
+]

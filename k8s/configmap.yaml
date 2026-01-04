@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: quiz-questions
+  labels:
+    app: quiz
+data:
+  questions.json: |
+    # This will be populated from ../data/questions.json
+    # To update: kubectl create configmap quiz-questions --from-file=questions.json=../data/questions.json --dry-run=client -o yaml | kubectl apply -f -

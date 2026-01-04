@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nyttårsquiz 2025</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/contestant.css">
+</head>
+<body>
+  <div class="fireworks-bg"></div>
+
+  <div class="container">
+    <div class="welcome-card">
+      <h1>🎆 Nyttårsquiz 2025</h1>
+      <p class="subtitle">Maks poengsum: 25 poeng</p>
+
+      <div class="error-message" id="error-message"></div>
+
+      <form id="register-form">
+        <div class="form-group">
+          <label for="name">Ditt navn</label>
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Skriv inn navnet ditt..."
+            autocomplete="name"
+            required
+            autofocus
+          >
+        </div>
+
+        <button type="submit" class="submit-btn" id="submit-btn">
+          Start Quiz →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById('register-form');
+    const nameInput = document.getElementById('name');
+    const submitBtn = document.getElementById('submit-btn');
+    const errorMessage = document.getElementById('error-message');
+
+    function showError(message) {
+      errorMessage.textContent = message;
+      errorMessage.classList.add('show');
+      setTimeout(() => {
+        errorMessage.classList.remove('show');
+      }, 5000);
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = nameInput.value.trim();
+
+      if (!name || name.length < 2) {
+        showError('Vennligst skriv inn et gyldig navn (minst 2 tegn)');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.innerHTML = '<span class="loading"></span> Registrerer...';
+
+      try {
+        const response = await fetch('/api/contestant/register', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({ name })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.error || 'Registrering feilet');
+        }
+
+        // Redirect to quiz page
+        window.location.href = '/contestant.html';
+      } catch (err) {
+        console.error('Registration error:', err);
+        showError(err.message || 'Noe gikk galt. Prøv igjen.');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Start Quiz →';
+      }
+    });
+  </script>
+</body>
+</html>

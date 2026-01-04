@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: quiz-app
+  namespace: NAMESPACE_PLACEHOLDER
+  labels:
+    app: quiz
+spec:
+  # IMPORTANT: Must be 1 replica for SQLite (no concurrent writes)
+  replicas: 1
+  strategy:
+    # Recreate strategy prevents multiple pods accessing SQLite simultaneously
+    type: Recreate
+  selector:
+    matchLabels:
+      app: quiz
+  template:
+    metadata:
+      labels:
+        app: quiz
+    spec:
+      securityContext:
+        fsGroup: 1000  # node user group
+        runAsUser: 1000  # node user
+        runAsNonRoot: true
+      containers:
+      - name: quiz-app
+        image: pondi/quiz:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        env:
+        - name: NODE_ENV
+          value: "production"
+        - name: DATABASE_PATH
+          value: "/app/data/db/quiz.db"
+        - name: PORT
+          value: "3000"
+        - name: SESSION_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: quiz-secrets
+              key: session-secret
+        volumeMounts:
+        - name: db-storage
+          mountPath: /app/data/db
+        - name: questions-config
+          mountPath: /app/data/questions.json
+          subPath: questions.json
+          readOnly: true
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 3
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 3000
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 3
+          failureThreshold: 3
+        resources:
+          requests:
+            memory: "128Mi"
+            cpu: "100m"
+          limits:
+            memory: "256Mi"
+            cpu: "500m"
+      volumes:
+      - name: db-storage
+        persistentVolumeClaim:
+          claimName: quiz-db-pvc
+      - name: questions-config
+        configMap:
+          name: quiz-questions

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quizmaster Dashboard - Nyttårsquiz 2025</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/gamemaster.css">
+</head>
+<body>
+  <div class="fireworks-bg"></div>
+
+  <div class="gm-container">
+    <div class="gm-header">
+      <h1>🎆 Quizmaster Dashboard</h1>
+
+      <div class="winner-banner" id="winner-banner">
+        🏆 Vinner: <span id="winner-name">-</span> med <span id="winner-score">0</span> poeng!
+      </div>
+
+      <div class="stats">
+        <div class="stat-box">
+          <div class="label">Deltakere</div>
+          <div class="value" id="total-contestants">0</div>
+        </div>
+        <div class="stat-box">
+          <div class="label">Fullført</div>
+          <div class="value" id="completed-count">0</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contestants-grid" id="contestants-grid">
+      <p style="text-align: center; color: var(--text-dim);">Ingen deltakere ennå...</p>
+    </div>
+
+    <button class="refresh-btn" id="refresh-btn" title="Oppdater">
+      🔄
+    </button>
+  </div>
+
+  <!-- Modal for contestant details -->
+  <div class="modal" id="contestant-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-contestant-name">Deltaker</h2>
+        <button class="close-btn" id="close-modal">×</button>
+      </div>
+
+      <div id="answers-list">
+        <!-- Answers will be populated here -->
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/gamemaster.js"></script>
+</body>
+</html>

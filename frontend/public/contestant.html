@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz - Nyttårsquiz 2025</title>
+  <link rel="stylesheet" href="/css/common.css">
+  <link rel="stylesheet" href="/css/contestant.css">
+</head>
+<body>
+  <div class="fireworks-bg"></div>
+
+  <div class="container">
+    <div class="quiz-container" id="quiz-container">
+      <div class="progress-bar" id="progress-bar">
+        Spørsmål 1 av 20
+      </div>
+
+      <div class="error-message" id="error-message"></div>
+
+      <div class="question-card" id="question-card">
+        <div class="category" id="category">
+          <span class="emoji" id="emoji">🎆</span>
+          <span class="category-name" id="category-name">Laster...</span>
+        </div>
+
+        <div class="question-text" id="question-text">
+          Laster spørsmål...
+        </div>
+
+        <div class="points-indicator" id="points-indicator">
+          Maks poeng: 1p
+        </div>
+
+        <form id="answer-form">
+          <input
+            type="text"
+            id="answer-input"
+            placeholder="Ditt svar..."
+            autocomplete="off"
+            required
+            autofocus
+          >
+          <button type="submit" class="submit-btn" id="submit-btn">
+            Send svar →
+          </button>
+        </form>
+      </div>
+
+      <div class="completion-message" id="completion-message" style="display: none;">
+        <h2>🎉 Quiz fullført!</h2>
+        <p>Alle spørsmål besvart. Venter på at quizmester skal vurdere svarene dine.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/js/contestant.js"></script>
+</body>
+</html>
